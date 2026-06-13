@@ -1,0 +1,96 @@
+---
+/**
+ * Hero a pantalla completa amb carrusel de fons en cross-fade (~5 s).
+ * Les slides venen de src/data/hero.ts. Mentre no hi hagi fotos reals, es mostren
+ * placeholders clarament marcats (vegeu .img-placeholder a global.css).
+ */
+import { tt } from '../data/i18n';
+import { heroSlides } from '../data/hero';
+
+const placeholderLabel = 'Substituir per foto real · 1920×1080';
+---
+
+<section id="inici" class="relative flex min-h-[100svh] items-center overflow-hidden">
+  <!-- Carrusel de fons -->
+  <div class="absolute inset-0" data-carousel aria-hidden="true">
+    {
+      heroSlides.map((slide, i) => (
+        <div
+          data-slide
+          class:list={['hero-slide', i === 0 && 'is-active']}
+          style={slide.image ? `background-image:url('${slide.image}')` : undefined}
+        >
+          {/* Si no hi ha foto real, mostra el placeholder marcat */}
+          {!slide.image && <div class="img-placeholder absolute inset-0" data-label={placeholderLabel} />}
+        </div>
+      ))
+    }
+    <!-- Capa fosca per garantir contrast del text (sensació de poca llum) -->
+    <div class="absolute inset-0 bg-gradient-to-b from-fons/70 via-fons/55 to-fons/90"></div>
+  </div>
+
+  <!-- Contingut -->
+  <div class="relative z-10 mx-auto w-full max-w-6xl px-4 py-28 sm:px-6">
+    <div class="max-w-2xl">
+      <p
+        class="mb-4 font-sans text-xs uppercase tracking-[0.32em] text-or"
+        data-i18n="hero.kicker"
+      >
+        {tt('hero.kicker')}
+      </p>
+      <h1
+        class="font-serif text-5xl font-semibold leading-[1.05] text-crema sm:text-6xl lg:text-7xl"
+        data-i18n="hero.title"
+      >
+        {tt('hero.title')}
+      </h1>
+      <p
+        class="mt-6 max-w-xl text-lg leading-relaxed text-crema/85"
+        data-i18n="hero.subtitle"
+      >
+        {tt('hero.subtitle')}
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <!-- Botó principal: desplega el catàleg de serveis -->
+        <a
+          href="#serveis"
+          data-services-open
+          class="group inline-flex items-center gap-2 rounded-full bg-or px-8 py-3.5 text-base font-semibold text-fons shadow-lg shadow-granate/30 transition-transform hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-or"
+        >
+          <span data-i18n="hero.cta">{tt('hero.cta')}</span>
+          <svg class="h-4 w-4 transition-transform group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M19 12l-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Indicador de scroll -->
+  <a
+    href="#sobre"
+    class="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-xs uppercase tracking-[0.25em] text-crema/55 transition-colors hover:text-or"
+    data-i18n="hero.scroll"
+  >
+    {tt('hero.scroll')}
+  </a>
+</section>
+
+<style>
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.6s ease-in-out;
+  }
+  .hero-slide.is-active {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  import '../scripts/carousel.ts';
+</script>
