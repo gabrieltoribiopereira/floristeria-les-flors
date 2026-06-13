@@ -1,0 +1,48 @@
+---
+/**
+ * Secció «Sobre nosaltres»: text càlid + imatge placeholder + distintius.
+ */
+import { tt } from '../data/i18n';
+
+const badges = ['about.badge1', 'about.badge2', 'about.badge3'];
+const placeholderLabel = "Foto de la botiga o de l'equip · substituir";
+---
+
+<section id="sobre" class="scroll-mt-20 py-20 sm:py-24">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
+    <!-- Imatge -->
+    <div class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-or-fosc/25 shadow-xl shadow-black/30">
+      <div class="img-placeholder absolute inset-0" data-label={placeholderLabel}></div>
+    </div>
+
+    <!-- Text -->
+    <div>
+      <span class="mb-3 inline-block h-px w-12 bg-or"></span>
+      <h2 class="font-serif text-4xl font-semibold text-crema sm:text-5xl" data-i18n="about.title">
+        {tt('about.title')}
+      </h2>
+      <p class="mt-4 font-serif text-xl text-or" data-i18n="about.lead">
+        {tt('about.lead')}
+      </p>
+      <p class="mt-5 leading-relaxed text-crema/80" data-i18n="about.p1">
+        {tt('about.p1')}
+      </p>
+      <p class="mt-4 leading-relaxed text-crema/80" data-i18n="about.p2">
+        {tt('about.p2')}
+      </p>
+
+      <ul class="mt-7 flex flex-wrap gap-3">
+        {
+          badges.map((key) => (
+            <li
+              class="rounded-full border border-or-fosc/40 bg-granate/20 px-4 py-1.5 text-sm text-crema/85"
+              data-i18n={key}
+            >
+              {tt(key)}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

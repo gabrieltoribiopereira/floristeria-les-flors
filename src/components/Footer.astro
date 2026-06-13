@@ -1,0 +1,101 @@
+---
+/**
+ * Footer / Contacte: adreça, telèfon, horari i xarxes socials.
+ * Les dades venen de src/data/site.ts.
+ */
+import { tt } from '../data/i18n';
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+const mapsQuery = encodeURIComponent(
+  `${site.address.street}, ${site.address.postalCode} ${site.address.city}`,
+);
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+---
+
+<footer id="contacte" class="scroll-mt-20 border-t border-or-fosc/25 warm-backdrop">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Marca -->
+      <div class="lg:col-span-1">
+        <p class="font-serif text-2xl font-semibold text-crema">Les Flors</p>
+        <p class="mt-1 text-sm uppercase tracking-[0.28em] text-or">Floristeria</p>
+        <p class="mt-4 text-sm text-crema/70" data-i18n="footer.made">{tt('footer.made')}</p>
+      </div>
+
+      <!-- Adreça -->
+      <div>
+        <h3 class="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-or" data-i18n="footer.visit">
+          {tt('footer.visit')}
+        </h3>
+        <address class="not-italic text-sm leading-relaxed text-crema/80">
+          {site.address.street}<br />
+          {site.address.postalCode} {site.address.city}<br />
+          <a href={mapsUrl} target="_blank" rel="noopener" class="mt-2 inline-block text-or hover:text-crema">
+            Google Maps →
+          </a>
+        </address>
+      </div>
+
+      <!-- Contacte -->
+      <div>
+        <h3 class="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-or" data-i18n="footer.contact">
+          {tt('footer.contact')}
+        </h3>
+        <ul class="space-y-2 text-sm text-crema/80">
+          <li>
+            <a href={`tel:+${site.phone.raw}`} class="inline-flex items-center gap-2 hover:text-or">
+              <svg class="h-4 w-4 text-or" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5c0 8 8 16 16 16l2.5-4-5-2-2 2c-2-1-4-3-5-5l2-2-2-5z"/></svg>
+              {site.phone.display}
+            </a>
+          </li>
+          <li>
+            <a href={site.social.whatsapp} target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-or">
+              <svg class="h-4 w-4 text-or" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.4 2.6 1.6.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.3.1.2.1.6-.1 1.1Z"/></svg>
+              WhatsApp
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 hover:text-or">
+              <svg class="h-4 w-4 text-or" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" d="m3 7 9 6 9-6"/></svg>
+              {site.email}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Horari -->
+      <div>
+        <h3 class="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-or" data-i18n="footer.hours">
+          {tt('footer.hours')}
+        </h3>
+        <ul class="space-y-2 text-sm text-crema/80">
+          {
+            site.hours.map((row, i) => (
+              <li class="flex flex-col">
+                <span class="font-medium text-crema" data-i18n={`footer.hours.day.${i}`}>{row.ca}</span>
+                <span class="text-crema/70" data-i18n={`footer.hours.time.${i}`}>{row.ca_time}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- Xarxes + copyright -->
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-or-fosc/20 pt-6 sm:flex-row">
+      <p class="text-xs text-crema/55">
+        © {year} {site.name}. <span data-i18n="footer.rights">{tt('footer.rights')}</span>
+      </p>
+      <div class="flex items-center gap-4">
+        <span class="text-xs uppercase tracking-[0.2em] text-crema/45" data-i18n="footer.follow">{tt('footer.follow')}</span>
+        <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram" class="text-crema/70 hover:text-or">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href={site.social.facebook} target="_blank" rel="noopener" aria-label="Facebook" class="text-crema/70 hover:text-or">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9V7c0-1 .3-1.5 1.6-1.5H17V2.5h-2.7C11.6 2.5 10 4 10 6.7V9H8v3h2v9.5h4V12h2.6l.4-3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
