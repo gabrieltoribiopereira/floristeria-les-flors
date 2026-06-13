@@ -1,0 +1,47 @@
+---
+/**
+ * Selector d'idioma CAT / ES.
+ * Els botons porten data-lang-btn; el script i18n-client.ts gestiona el canvi i
+ * l'estat actiu (.is-active / aria-pressed).
+ */
+import { tt } from '../data/i18n';
+---
+
+<div
+  class="inline-flex items-center rounded-full border border-or-fosc/50 bg-fons/40 p-0.5 text-sm"
+  role="group"
+  data-i18n-attr="aria-label:lang.aria"
+  aria-label={tt('lang.aria')}
+>
+  <button
+    type="button"
+    data-lang-btn="ca"
+    aria-pressed="true"
+    class="lang-btn is-active rounded-full px-3 py-1 font-medium tracking-wide transition-colors"
+    data-i18n="lang.ca"
+  >
+    CAT
+  </button>
+  <button
+    type="button"
+    data-lang-btn="es"
+    aria-pressed="false"
+    class="lang-btn rounded-full px-3 py-1 font-medium tracking-wide transition-colors"
+    data-i18n="lang.es"
+  >
+    ES
+  </button>
+</div>
+
+<style>
+  .lang-btn {
+    color: color-mix(in srgb, var(--color-crema) 70%, transparent);
+  }
+  .lang-btn:hover {
+    color: var(--color-crema);
+  }
+  .lang-btn.is-active {
+    background-color: var(--color-or);
+    color: var(--color-fons);
+  }
+</style>
