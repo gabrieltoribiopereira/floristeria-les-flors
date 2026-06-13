@@ -1,0 +1,21 @@
+{
+  "name": "floristeria-les-flors",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page d'una pàgina per a la Floristeria Les Flors (Granollers).",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.7.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   TEMA — Floristeria Les Flors
+   Paleta extreta de la decoració real de la botiga (respectar estrictament).
+   En Tailwind v4 cada token --color-* genera utilitats (bg-*, text-*, border-*).
+   ========================================================================== */
+@theme {
+  /* Vermell carmesí fosc / granat */
+  --color-granate: #7b1e2b;
+  --color-granate-clar: #a52a35;
+
+  /* Daurat ocre càlid */
+  --color-or: #c8a24b;
+  --color-or-fosc: #9a7b30;
+
+  /* Marró càlid fosc de fons */
+  --color-fons: #2b1d16;
+
+  /* Blanc crema / os */
+  --color-crema: #f4ece0;
+
+  /* Tipografies */
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ============================================================================
+   BASE
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  /* compensa la capçalera fixa quan se salta a una àncora */
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-fons);
+  color: var(--color-crema);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-or);
+  color: var(--color-fons);
+}
+
+/* Fons amb una lleugera calidesa: vinyeta i to de bombeta càlida */
+.warm-backdrop {
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(200, 162, 75, 0.10) 0%, transparent 55%),
+    radial-gradient(120% 120% at 100% 100%, rgba(123, 30, 43, 0.18) 0%, transparent 60%),
+    var(--color-fons);
+}
+
+/* ============================================================================
+   PLACEHOLDERS D'IMATGE
+   Degradat càlid + etiqueta visible. El propietari els substitueix per fotos
+   reals editant els arrays de src/data/ (vegeu comunicacio/DECISIONS.md · D5).
+   ========================================================================== */
+.img-placeholder {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(244, 236, 224, 0.04) 0,
+      rgba(244, 236, 224, 0.04) 14px,
+      transparent 14px,
+      transparent 28px
+    ),
+    linear-gradient(135deg, var(--color-granate) 0%, #4a141d 55%, var(--color-fons) 100%);
+}
+.img-placeholder::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 236, 224, 0.78);
+  font-family: var(--font-sans);
+}
+
+/* ============================================================================
+   ANIMACIONS (cross-fade hero, fade-in seccions)
+   ========================================================================== */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up 0.7s ease both; }
+
+/* Transició suau del logo del header quan el revela l'animació d'intro.
+   IMPORTANT: el logo és visible per defecte (millora progressiva: sense JS o amb
+   moviment reduït es veu igualment). L'script de la intro l'amaga momentàniament
+   amb estils en línia i després el revela. Aquí només definim la transició. */
+.logo-anim {
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* ============================================================================
+   ACCESSIBILITAT — preferència de moviment reduït
+   Si l'usuari demana menys moviment, neutralitzem animacions i transicions.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

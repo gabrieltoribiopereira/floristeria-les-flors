@@ -1,0 +1,67 @@
+# DECISIONS — registre de decisions tècniques
+
+Registre de les decisions importants del projecte. Cada entrada enllaça amb les tasques
+relacionades.
+
+## D1 · Stack: Astro + Tailwind CSS v4
+
+- **Decisió:** Astro (sortida estàtica) + Tailwind CSS v4 via el plugin `@tailwindcss/vite`.
+- **Motiu:** Astro genera HTML estàtic molt lleuger (zero JS per defecte), ideal per a una
+  landing ràpida i orientada a mòbil. Tailwind v4 permet definir el tema (paleta, tipografies)
+  directament en CSS amb `@theme`, sense fitxer de config JS.
+- Relacionada amb: [[estructura-base]].
+
+## D2 · Paleta de color (estricta)
+
+Extreta de la decoració real de la botiga. **No s'hi afegeixen tons rosa pastel.**
+
+| Token | Hex | Ús |
+| ----- | --- | -- |
+| `granate` | `#7B1E2B` | vermell carmesí fosc principal |
+| `granate-clar` | `#A52A35` | vermell carmesí secundari / pètals |
+| `or` | `#C8A24B` | daurat ocre càlid, acents |
+| `or-fosc` | `#9A7B30` | daurat fosc, vores i detalls |
+| `fons` | `#2B1D16` | marró càlid fosc de fons |
+| `crema` | `#F4ECE0` | blanc crema / os, text i pètals clars |
+
+- Relacionada amb: [[estructura-base]], [[animacio-petals]].
+
+## D3 · Animació d'intro amb canvas vanilla
+
+- **Decisió:** `<canvas>` 2D + `requestAnimationFrame`, sense llibreries.
+- **Fases:** (1) pluja de pètals ~2,5 s amb oscil·lació lateral tipus fulla; (2) atracció cap a
+  la cantonada superior esquerra ~0,8 s; (3) revelat del logo i fade-out del canvas. Total < 3,5 s.
+- **Rendiment:** nombre de partícules limitat segons amplada de pantalla (mòbil < escriptori),
+  `devicePixelRatio` limitat a 2, i `cancelAnimationFrame` en acabar.
+- **Accessibilitat:** amb `prefers-reduced-motion: reduce` no s'executa l'animació; es mostra el
+  logo directament. Botó discret de «saltar intro».
+- Relacionada amb: [[animacio-petals]].
+
+## D4 · i18n CAT/ES al client
+
+- **Decisió:** tots els textos viuen a `src/data/i18n.ts` (claus planes amb punt). La pàgina es
+  renderitza en català per defecte; un petit script de client (`i18n-client.ts`) intercanvia els
+  textos dels elements amb `data-i18n` quan es prem CAT/ES, i desa la preferència a
+  `localStorage`.
+- **Motiu:** una sola pàgina estàtica, sense rutes duplicades; senzill d'editar per al propietari.
+- Relacionada amb: [[i18n-cat-es]].
+
+## D5 · Imatges: només placeholders
+
+- **Decisió:** no s'enllacen ni s'inventen fotos externes. El hero i les targetes de servei usen
+  **placeholders** clarament marcats (degradat càlid + etiqueta «Substituir per foto real»).
+- **Com substituir-les:** el propietari posa les seves fotos a `public/images/` i edita els arrays
+  de dades (`src/data/hero.ts`, `src/data/services.ts`) per apuntar-hi.
+- Relacionada amb: [[hero-carousel]], [[cataleg-serveis]].
+
+## D6 · Dades separades del marcat
+
+- **Decisió:** categories de servei, slides del hero, textos i dades de contacte viuen en fitxers
+  de `src/data/`. Afegir o treure una categoria = editar un array.
+- Relacionada amb: [[cataleg-serveis]], [[hero-carousel]], [[i18n-cat-es]], [[footer-contacte]].
+
+## D7 · Millora progressiva
+
+- **Decisió:** sense JS, la pàgina segueix sent usable: el logo es veu, el catàleg de serveis es
+  mostra obert i no hi ha overlay que bloquegi. El JS només *afegeix* l'animació i el desplegament.
+- Relacionada amb: [[animacio-petals]], [[cataleg-serveis]].

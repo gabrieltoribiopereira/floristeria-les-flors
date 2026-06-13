@@ -1,0 +1,17 @@
+# build / dependències
+node_modules/
+dist/
+.astro/
+
+# entorn
+.env
+.env.production
+.env.*.local
+
+# sistema / editor
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vscode/
+.idea/
