@@ -1,0 +1,33 @@
+---
+/**
+ * Overlay de l'animació d'intro (pluja de pètals → revelat del logo).
+ * - Per defecte ve `hidden`: si no hi ha JS no es mostra mai (i el logo del header
+ *   es veu igualment). El script l'activa només quan ha d'animar.
+ * - Tota la lògica del canvas és a src/scripts/intro.ts.
+ */
+import { tt } from '../data/i18n';
+---
+
+<div
+  id="intro-overlay"
+  hidden
+  class="fixed inset-0 z-[100] flex items-stretch justify-stretch warm-backdrop"
+  style="transition: opacity 0.6s ease;"
+  aria-hidden="true"
+>
+  <canvas id="intro-canvas" class="block h-full w-full"></canvas>
+
+  <!-- Botó discret per saltar la intro -->
+  <button
+    id="intro-skip"
+    type="button"
+    class="absolute bottom-5 right-5 rounded-full border border-or-fosc/60 bg-fons/60 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-crema/80 backdrop-blur transition-colors hover:border-or hover:text-crema"
+    data-i18n="intro.skip"
+  >
+    {tt('intro.skip')}
+  </button>
+</div>
+
+<script>
+  import '../scripts/intro.ts';
+</script>

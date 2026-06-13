@@ -1,0 +1,52 @@
+---
+/**
+ * Logo de la Floristeria Les Flors: marca floral (SVG) + tipografia.
+ * És el mateix logo que revela l'animació d'intro al header.
+ *
+ * Props:
+ *  - reveal: si és true, rep id="site-logo" i la classe d'animació perquè la intro
+ *            el pugui amagar i revelar.
+ */
+interface Props {
+  reveal?: boolean;
+  class?: string;
+}
+const { reveal = false, class: className = '' } = Astro.props;
+---
+
+<a
+  href="#inici"
+  id={reveal ? 'site-logo' : undefined}
+  class:list={['group inline-flex items-center gap-3', reveal && 'logo-anim', className]}
+  aria-label="Floristeria Les Flors — inici"
+>
+  <!-- Marca floral: 5 pètals granat al voltant d'un cor daurat -->
+  <svg
+    class="h-10 w-10 shrink-0 sm:h-11 sm:w-11"
+    viewBox="0 0 64 64"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g transform="translate(32 32)">
+      <g fill="#a52a35">
+        <ellipse cx="0" cy="-15" rx="7.5" ry="13" />
+        <ellipse cx="0" cy="-15" rx="7.5" ry="13" transform="rotate(72)" />
+        <ellipse cx="0" cy="-15" rx="7.5" ry="13" transform="rotate(144)" />
+        <ellipse cx="0" cy="-15" rx="7.5" ry="13" transform="rotate(216)" />
+        <ellipse cx="0" cy="-15" rx="7.5" ry="13" transform="rotate(288)" />
+      </g>
+      <circle cx="0" cy="0" r="7.5" fill="#c8a24b" />
+      <circle cx="0" cy="0" r="3" fill="#9a7b30" />
+    </g>
+  </svg>
+
+  <!-- Tipografia -->
+  <span class="flex flex-col leading-none">
+    <span class="font-sans text-[0.6rem] uppercase tracking-[0.32em] text-or">
+      Floristeria
+    </span>
+    <span class="font-serif text-2xl font-semibold tracking-wide text-crema sm:text-[1.7rem]">
+      Les Flors
+    </span>
+  </span>
+</a>
