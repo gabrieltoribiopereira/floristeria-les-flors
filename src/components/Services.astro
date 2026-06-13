@@ -1,0 +1,110 @@
+---
+/**
+ * Catàleg de serveis — graella de categories.
+ * Les categories venen de src/data/services.ts (afegir/treure = editar l'array).
+ * Els noms i descripcions venen de src/data/i18n.ts (claus services.<id>.name/desc).
+ *
+ * Millora progressiva: el panell es renderitza visible; src/scripts/services.ts el
+ * col·lapsa quan hi ha JS i el botó «Serveis» (hero/nav) el desplega.
+ */
+import { tt } from '../data/i18n';
+import { services } from '../data/services';
+
+// Mapa d'icones (línia, daurades). La clau coincideix amb service.icon.
+const icons: Record<string, string> = {
+  ram: '<path d="M12 21c0-5 0-8-3-11M12 21c0-5 0-8 3-11M12 21V9" /><circle cx="12" cy="6" r="3" /><circle cx="6" cy="9" r="2.4" /><circle cx="18" cy="9" r="2.4" />',
+  centre: '<path d="M4 14h16l-1.5 5h-13z" /><path d="M12 14c0-4 0-6 0-6" /><circle cx="12" cy="6" r="2.5" /><circle cx="8" cy="9" r="2" /><circle cx="16" cy="9" r="2" />',
+  planta: '<path d="M9 21h6M12 21v-7" /><path d="M12 14c-1-3-4-4-6-3 0 3 3 4 6 3Z" /><path d="M12 14c1-4 4-5 6-4 0 3-3 5-6 4Z" />',
+  boda: '<circle cx="9" cy="14" r="5" /><circle cx="15" cy="14" r="5" /><path d="M9 9l-1.5-3M15 9l1.5-3" />',
+  decoracio: '<path d="M12 3l2.2 5.5L20 9l-4.5 3.5L17 18l-5-3-5 3 1.5-5.5L4 9l5.8-.5z" />',
+  enviament: '<path d="M3 7h11v8H3z" /><path d="M14 10h4l3 3v2h-7z" /><circle cx="7" cy="17" r="1.8" /><circle cx="17" cy="17" r="1.8" />',
+};
+
+const placeholderLabel = 'Foto del servei · substituir';
+---
+
+<section id="serveis" class="warm-backdrop scroll-mt-20 py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <!-- Capçalera de la secció -->
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="mb-3 inline-block h-px w-12 bg-or"></span>
+      <h2
+        class="font-serif text-4xl font-semibold text-crema sm:text-5xl"
+        data-i18n="services.title"
+      >
+        {tt('services.title')}
+      </h2>
+      <p class="mt-4 text-crema/75" data-i18n="services.intro">
+        {tt('services.intro')}
+      </p>
+    </div>
+
+    <!-- Panell desplegable amb la graella de categories -->
+    <div data-services-panel class="mt-12">
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          services.map((s) => (
+            <article class="group flex flex-col overflow-hidden rounded-2xl border border-or-fosc/25 bg-fons/60 shadow-lg shadow-black/20 transition-colors hover:border-or/60">
+              {/* Imatge: foto real o placeholder marcat */}
+              <div class="relative aspect-[4/3] overflow-hidden">
+                {s.image ? (
+                  <img
+                    src={s.image}
+                    alt={tt(`services.${s.id}.name`)}
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                ) : (
+                  <div class="img-placeholder absolute inset-0" data-label={placeholderLabel} />
+                )}
+                {/* Icona de la categoria */}
+                <span class="absolute left-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-fons/80 text-or backdrop-blur">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[s.icon] ?? ''} />
+                </span>
+              </div>
+
+              <div class="flex flex-1 flex-col p-5">
+                <h3
+                  class="font-serif text-2xl font-semibold text-crema"
+                  data-i18n={`services.${s.id}.name`}
+                >
+                  {tt(`services.${s.id}.name`)}
+                </h3>
+                <p
+                  class="mt-2 flex-1 text-sm leading-relaxed text-crema/75"
+                  data-i18n={`services.${s.id}.desc`}
+                >
+                  {tt(`services.${s.id}.desc`)}
+                </p>
+                <a
+                  href="#contacte"
+                  class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-or transition-colors hover:text-crema"
+                >
+                  <span data-i18n="services.cta">{tt('services.cta')}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- Botó per amagar el catàleg -->
+      <div class="mt-10 text-center">
+        <button
+          type="button"
+          data-services-collapse
+          class="text-sm uppercase tracking-[0.2em] text-crema/60 transition-colors hover:text-or"
+          data-i18n="services.collapse"
+        >
+          {tt('services.collapse')}
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/services.ts';
+</script>
