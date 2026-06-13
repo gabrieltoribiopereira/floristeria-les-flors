@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Les Flors">
+  <rect width="48" height="48" rx="10" fill="#2b1d16"/>
+  <g transform="translate(24 24)">
+    <g fill="#a52a35">
+      <ellipse cx="0" cy="-11" rx="6" ry="11"/>
+      <ellipse cx="0" cy="-11" rx="6" ry="11" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-11" rx="6" ry="11" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-11" rx="6" ry="11" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-11" rx="6" ry="11" transform="rotate(288)"/>
+    </g>
+    <circle r="5.5" fill="#c8a24b"/>
+  </g>
+</svg>

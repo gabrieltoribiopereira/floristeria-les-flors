@@ -1,0 +1,29 @@
+---
+/**
+ * Pàgina principal — Floristeria Les Flors
+ * Composició de totes les seccions. L'ordre del DOM és:
+ *   IntroAnimation (overlay) → Header (fix) → Hero → About → Services → Footer
+ */
+import Layout from '../layouts/Layout.astro';
+import IntroAnimation from '../components/IntroAnimation.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Services from '../components/Services.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <!-- Animació d'intro: pluja de pètals que revelen el logo (un sol cop) -->
+  <IntroAnimation />
+
+  <Header />
+
+  <main>
+    <Hero />
+    <About />
+    <Services />
+  </main>
+
+  <Footer />
+</Layout>
