@@ -1,0 +1,107 @@
+---
+/**
+ * Capçalera fixa: logo (a dalt a l'esquerra) + navegació + selector CAT/ES.
+ * A mòbil, la navegació es plega en un menú desplegable accessible.
+ */
+import Logo from './Logo.astro';
+import LangSwitcher from './LangSwitcher.astro';
+import { tt } from '../data/i18n';
+
+// La nav és dada: fàcil d'editar. `open` marca l'enllaç que desplega el catàleg.
+const navItems = [
+  { key: 'nav.inici', href: '#inici' },
+  { key: 'nav.serveis', href: '#serveis', open: true },
+  { key: 'nav.sobre', href: '#sobre' },
+  { key: 'nav.contacte', href: '#contacte' },
+];
+---
+
+<header
+  class="fixed inset-x-0 top-0 z-50 border-b border-or-fosc/20 bg-fons/80 backdrop-blur-md"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <!-- Logo: el revela l'animació d'intro (reveal => id="site-logo") -->
+    <Logo reveal />
+
+    <!-- Navegació d'escriptori -->
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Principal">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class="nav-link text-sm font-medium tracking-wide text-crema/80 transition-colors hover:text-or"
+            data-i18n={item.key}
+            {...(item.open ? { 'data-services-open': '' } : {})}
+          >
+            {tt(item.key)}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <LangSwitcher />
+
+      <!-- Botó del menú mòbil -->
+      <button
+        id="menu-toggle"
+        type="button"
+        class="inline-flex items-center justify-center rounded-md border border-or-fosc/40 p-2 text-crema md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-i18n-attr="aria-label:nav.menu"
+        aria-label={tt('nav.menu')}
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Navegació mòbil (desplegable) -->
+  <nav
+    id="mobile-nav"
+    hidden
+    class="border-t border-or-fosc/20 bg-fons/95 px-4 py-3 md:hidden"
+    aria-label="Principal (mòbil)"
+  >
+    <ul class="flex flex-col gap-1">
+      {
+        navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="block rounded-md px-3 py-2 text-base font-medium text-crema/90 transition-colors hover:bg-granate/30 hover:text-or"
+              data-i18n={item.key}
+              data-mobile-link
+              {...(item.open ? { 'data-services-open': '' } : {})}
+            >
+              {tt(item.key)}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  // Menú mòbil: obrir/tancar i tancar en triar un enllaç.
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('mobile-nav');
+  if (toggle && nav) {
+    const close = () => {
+      nav.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+    toggle.addEventListener('click', () => {
+      const isOpen = !nav.hidden;
+      nav.hidden = isOpen;
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+    });
+    nav.querySelectorAll('[data-mobile-link]').forEach((link) =>
+      link.addEventListener('click', close),
+    );
+  }
+</script>
