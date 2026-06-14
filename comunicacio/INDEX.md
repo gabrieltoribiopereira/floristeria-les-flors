@@ -25,6 +25,7 @@ Landing page d'una sola pàgina per a la **Floristeria Les Flors**, una floriste
 | [[footer-contacte]] | ✅ fet | agent-A | `src/components/About.astro`, `src/components/Footer.astro` | 2026-06-13 |
 | [[seo-local]] | ✅ fet | agent-A | `src/layouts/Layout.astro`, `src/pages/index.astro` | 2026-06-13 |
 | [[poliment-qa]] | ✅ fet | agent-B | `src/layouts/Layout.astro`, `src/styles/global.css`, `src/scripts/services.ts`, `src/components/IntroAnimation.astro`, `src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts` | 2026-06-14 |
+| [[hero-floral-cinematic]] | ✅ fet | agent-B | `src/components/FloralDecor.astro`, `src/scripts/ambient.ts`, `src/scripts/reveal.ts`, `src/components/Hero.astro`, `src/styles/global.css`, `src/layouts/Layout.astro`, `src/components/About.astro`, `src/components/Services.astro` | 2026-06-14 |
 
 ## Com continuar
 

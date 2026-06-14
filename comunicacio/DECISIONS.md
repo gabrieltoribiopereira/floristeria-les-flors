@@ -77,3 +77,25 @@ Extreta de la decoració real de la botiga. **No s'hi afegeixen tons rosa pastel
   decoratiu), de manera que el botó «saltar intro» queda operable per a tecnologia d'assistència.
 - **SEO:** `robots.txt` i `sitemap.xml` es generen com a endpoints d'Astro a partir del `site`.
 - Relacionada amb: [[cataleg-serveis]], [[animacio-petals]], [[seo-local]], [[poliment-qa]].
+
+## D9 · Estètica "cinematogràfica" amb SVG + canvas (no fotos externes)
+
+- **Context:** el propietari va aportar dues referències amb fons fosc elegant, flors d'alta
+  resolució i moviment subtil, i va demanar aplicar-ne l'estil mantenint la paleta.
+- **Decisió:** com que no es poden generar ni enllaçar fotos/renders externs (brief · D5),
+  s'aconsegueix el mateix "mood" amb mitjans **vectorials i canvas**, que són alta resolució real
+  i lleugers:
+  - un **centre floral protagonista** (roses, flors crema, fulles i cristalls daurats) que sura
+    amb halo de llum i reflex inferior, a l'estil de la referència 1 ("illa flotant");
+  - franja de **flors silvestres SVG** que creixen des de la base del hero i es gronxen;
+  - **llum càlida clau** que "respira" (radial gradient daurat);
+  - **pol·len daurat** surant en un `<canvas>` (sprite precalculat, densitat limitada);
+  - **Ken Burns** (zoom lent) a les slides del hero per a quan hi hagi fotos reals;
+  - **aparició en scroll** de les seccions (IntersectionObserver).
+- **Paleta:** estricta de la marca (granat, daurat, crema); **gens de rosa** (les referències en
+  tenien, però es manté l'harmonia de la pàgina).
+- **Rendiment/accessibilitat:** `requestAnimationFrame` + pausa fora de vista i amb la pestanya
+  amagada; tot es desactiva amb `prefers-reduced-motion`; `data-reveal` només s'amaga amb `.js`
+  (millora progressiva, [[DECISIONS]] · D8).
+- **Additiu:** les capes decoratives conviuen amb les fotos reals del hero quan s'hi posin.
+- Relacionada amb: [[hero-floral-cinematic]], [[hero-carousel]], [[animacio-petals]].

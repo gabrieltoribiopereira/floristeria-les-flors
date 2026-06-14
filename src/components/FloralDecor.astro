@@ -1,0 +1,168 @@
+---
+/**
+ * Decoració floral animada del hero (estètica "cinematogràfica" de les referències):
+ * una franja de flors silvestres que creixen des de la base i es gronxen suaument.
+ * Tot és SVG VECTORIAL → alta resolució nítida a qualsevol mida i molt lleuger.
+ * Paleta estricta de la marca (granat, daurat, crema; gens de rosa).
+ * Purament decoratiu (aria-hidden). El gronxament es desactiva amb prefers-reduced-motion
+ * (vegeu el bloc d'accessibilitat de global.css).
+ */
+---
+
+<div class="floral-decor pointer-events-none absolute inset-x-0 bottom-0 z-0" aria-hidden="true">
+  <svg class="block w-full" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax meet" fill="none">
+    <defs>
+      <filter id="fd-soft" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="6"></feGaussianBlur>
+      </filter>
+
+      <!-- Flor vermella estilitzada (5 pètals + cor daurat) -->
+      <g id="fd-bloomR">
+        <g fill="#a52a35">
+          <ellipse cx="0" cy="-9" rx="4.6" ry="8.4"></ellipse>
+          <ellipse cx="0" cy="-9" rx="4.6" ry="8.4" transform="rotate(72)"></ellipse>
+          <ellipse cx="0" cy="-9" rx="4.6" ry="8.4" transform="rotate(144)"></ellipse>
+          <ellipse cx="0" cy="-9" rx="4.6" ry="8.4" transform="rotate(216)"></ellipse>
+          <ellipse cx="0" cy="-9" rx="4.6" ry="8.4" transform="rotate(288)"></ellipse>
+        </g>
+        <circle r="4.2" fill="#c8a24b"></circle>
+      </g>
+
+      <!-- Flor crema que "capta la llum", amb halo daurat suau -->
+      <g id="fd-bloomC">
+        <circle r="16" fill="#c8a24b" opacity="0.22" filter="url(#fd-soft)"></circle>
+        <g fill="#f4ece0">
+          <ellipse cx="0" cy="-8" rx="4" ry="7.4"></ellipse>
+          <ellipse cx="0" cy="-8" rx="4" ry="7.4" transform="rotate(72)"></ellipse>
+          <ellipse cx="0" cy="-8" rx="4" ry="7.4" transform="rotate(144)"></ellipse>
+          <ellipse cx="0" cy="-8" rx="4" ry="7.4" transform="rotate(216)"></ellipse>
+          <ellipse cx="0" cy="-8" rx="4" ry="7.4" transform="rotate(288)"></ellipse>
+        </g>
+        <circle r="3.2" fill="#9a7b30"></circle>
+      </g>
+
+      <!-- Fulla (apunta amunt-dreta; es reflecteix amb scale(-1,1)) -->
+      <g id="fd-leaf">
+        <path d="M0 0 q 15 -5 25 -22 q -17 1 -25 14 z" fill="#9a7b30"></path>
+      </g>
+    </defs>
+
+    <g stroke-linecap="round">
+      <!-- Planta 1 -->
+      <g class="plant" style="--i:0">
+        <path d="M80 300 C 74 235 70 168 88 98" stroke="#9a7b30" stroke-width="3.4"></path>
+        <use href="#fd-leaf" transform="translate(78 232) rotate(8) scale(-1,1)"></use>
+        <use href="#fd-leaf" transform="translate(82 184) rotate(-6)"></use>
+        <use href="#fd-bloomC" transform="translate(88 96) scale(1.6)"></use>
+      </g>
+
+      <!-- Planta 2 -->
+      <g class="plant" style="--i:1">
+        <path d="M250 300 C 248 250 244 198 258 150" stroke="#7b1e2b" stroke-width="3"></path>
+        <use href="#fd-leaf" transform="translate(249 244) rotate(10)"></use>
+        <use href="#fd-bloomR" transform="translate(258 148) scale(1.5)"></use>
+      </g>
+
+      <!-- Planta 3 (curta, brot) -->
+      <g class="plant" style="--i:2">
+        <path d="M430 300 C 433 270 430 232 440 200" stroke="#9a7b30" stroke-width="2.6"></path>
+        <use href="#fd-leaf" transform="translate(431 256) rotate(6) scale(-0.9,0.9)"></use>
+        <use href="#fd-bloomR" transform="translate(440 198) scale(1.05)"></use>
+      </g>
+
+      <!-- Planta 4 (alta, amb branca lateral) -->
+      <g class="plant" style="--i:3">
+        <path d="M650 300 C 646 228 640 150 662 86" stroke="#9a7b30" stroke-width="3.6"></path>
+        <path d="M651 182 C 668 168 686 158 702 150" stroke="#9a7b30" stroke-width="2.4"></path>
+        <use href="#fd-leaf" transform="translate(648 230) rotate(12) scale(-1,1)"></use>
+        <use href="#fd-leaf" transform="translate(654 150) rotate(-8)"></use>
+        <use href="#fd-bloomR" transform="translate(662 84) scale(1.7)"></use>
+        <use href="#fd-bloomC" transform="translate(704 148) scale(1.3)"></use>
+      </g>
+
+      <!-- Planta 5 -->
+      <g class="plant" style="--i:4">
+        <path d="M880 300 C 884 245 884 196 870 150" stroke="#7b1e2b" stroke-width="3"></path>
+        <use href="#fd-leaf" transform="translate(882 242) rotate(-10)"></use>
+        <use href="#fd-bloomC" transform="translate(869 148) scale(1.45)"></use>
+      </g>
+
+      <!-- Planta 6 (alta, ramell de dues flors) -->
+      <g class="plant" style="--i:5">
+        <path d="M1090 300 C 1086 230 1082 162 1100 100" stroke="#9a7b30" stroke-width="3.4"></path>
+        <path d="M1089 176 C 1074 162 1058 156 1046 152" stroke="#9a7b30" stroke-width="2.4"></path>
+        <use href="#fd-leaf" transform="translate(1092 236) rotate(10)"></use>
+        <use href="#fd-bloomR" transform="translate(1100 98) scale(1.6)"></use>
+        <use href="#fd-bloomR" transform="translate(1044 150) scale(1.05)"></use>
+      </g>
+
+      <!-- Planta 7 -->
+      <g class="plant" style="--i:6">
+        <path d="M1320 300 C 1324 250 1326 196 1310 142" stroke="#9a7b30" stroke-width="2.8"></path>
+        <use href="#fd-leaf" transform="translate(1322 246) rotate(8) scale(-0.95,0.95)"></use>
+        <use href="#fd-bloomC" transform="translate(1309 140) scale(1.35)"></use>
+      </g>
+
+      <!-- Plantes de farciment (densitat extra per a un hero més frondós) -->
+      <g class="plant" style="--i:7">
+        <path d="M165 300 C 167 268 164 236 173 214" stroke="#7b1e2b" stroke-width="2.4"></path>
+        <use href="#fd-bloomR" transform="translate(173 212) scale(0.95)"></use>
+      </g>
+      <g class="plant" style="--i:8">
+        <path d="M345 300 C 347 270 345 240 354 220" stroke="#9a7b30" stroke-width="2.2"></path>
+        <use href="#fd-bloomC" transform="translate(353 218) scale(0.95)"></use>
+      </g>
+      <g class="plant" style="--i:9">
+        <path d="M560 300 C 558 266 556 232 566 210" stroke="#9a7b30" stroke-width="2.4"></path>
+        <use href="#fd-leaf" transform="translate(561 258) rotate(8)"></use>
+        <use href="#fd-bloomR" transform="translate(566 208) scale(1)"></use>
+      </g>
+      <g class="plant" style="--i:10">
+        <path d="M790 300 C 792 268 790 236 800 216" stroke="#7b1e2b" stroke-width="2.2"></path>
+        <use href="#fd-bloomR" transform="translate(800 214) scale(0.9)"></use>
+      </g>
+      <g class="plant" style="--i:11">
+        <path d="M990 300 C 988 266 986 232 996 212" stroke="#9a7b30" stroke-width="2.4"></path>
+        <use href="#fd-bloomC" transform="translate(995 210) scale(1)"></use>
+      </g>
+      <g class="plant" style="--i:12">
+        <path d="M1215 300 C 1217 270 1215 240 1224 220" stroke="#7b1e2b" stroke-width="2.2"></path>
+        <use href="#fd-leaf" transform="translate(1216 258) rotate(8) scale(-1,1)"></use>
+        <use href="#fd-bloomR" transform="translate(1224 218) scale(0.92)"></use>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<style>
+  /* Profunditat: una ombra cap amunt que separa les flors del fons fosc. */
+  .floral-decor svg {
+    filter: drop-shadow(0 -2px 12px rgba(0, 0, 0, 0.3));
+    /* Limita l'alçada de la franja perquè no tapi el titular en pantalles altes. */
+    max-height: 42vh;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Cada planta es gronxa des de la base, amb fases desfasades. */
+  .plant {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: fd-sway 7s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -1.15s);
+    will-change: transform;
+  }
+  .plant:nth-child(even) {
+    animation-duration: 8.6s;
+  }
+
+  @keyframes fd-sway {
+    0%,
+    100% {
+      transform: rotate(-1.5deg);
+    }
+    50% {
+      transform: rotate(1.5deg);
+    }
+  }
+</style>

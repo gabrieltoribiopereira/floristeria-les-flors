@@ -6,6 +6,8 @@
  */
 import { tt } from '../data/i18n';
 import { heroSlides } from '../data/hero';
+import FloralDecor from './FloralDecor.astro';
+import FloralCenterpiece from './FloralCenterpiece.astro';
 
 const placeholderLabel = 'Substituir per foto real · 1920×1080';
 ---
@@ -28,6 +30,18 @@ const placeholderLabel = 'Substituir per foto real · 1920×1080';
     <!-- Capa fosca per garantir contrast del text (sensació de poca llum) -->
     <div class="absolute inset-0 bg-gradient-to-b from-fons/70 via-fons/55 to-fons/90"></div>
   </div>
+
+  <!-- Llum càlida clau (efecte focus que "respira") -->
+  <div class="hero-glow pointer-events-none absolute inset-0 z-0" aria-hidden="true"></div>
+
+  <!-- Decoració floral animada (SVG vectorial, paleta de la marca) -->
+  <FloralDecor />
+
+  <!-- Centre floral protagonista (referència 1: "illa flotant" amb reflex) -->
+  <FloralCenterpiece />
+
+  <!-- Pols/pol·len daurat surant (canvas lleuger; vegeu src/scripts/ambient.ts) -->
+  <canvas id="hero-ambient" class="pointer-events-none absolute inset-0 z-0" aria-hidden="true"></canvas>
 
   <!-- Contingut -->
   <div class="relative z-10 mx-auto w-full max-w-6xl px-4 py-28 sm:px-6">
@@ -88,9 +102,28 @@ const placeholderLabel = 'Substituir per foto real · 1920×1080';
   }
   .hero-slide.is-active {
     opacity: 1;
+    /* Ken Burns: zoom lent i cinematogràfic (s'aprecia sobretot amb fotos reals). */
+    animation: hero-kenburns 7s ease-out forwards;
+  }
+  @keyframes hero-kenburns {
+    from { transform: scale(1.001); }
+    to   { transform: scale(1.09); }
+  }
+
+  /* Llum càlida clau que batega suaument sobre les flors. */
+  .hero-glow {
+    background:
+      radial-gradient(46% 42% at 78% 46%, rgba(200, 162, 75, 0.24), transparent 70%),
+      radial-gradient(58% 48% at 24% 40%, rgba(200, 162, 75, 0.3), transparent 70%);
+    animation: hero-breathe 9s ease-in-out infinite;
+  }
+  @keyframes hero-breathe {
+    0%, 100% { opacity: 0.65; }
+    50%      { opacity: 1; }
   }
 </style>
 
 <script>
   import '../scripts/carousel.ts';
+  import '../scripts/ambient.ts';
 </script>
