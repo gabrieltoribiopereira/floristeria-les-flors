@@ -37,3 +37,8 @@ La solució aconsegueix el mateix "mood" amb mitjans **vectorials (SVG) + canvas
 - 2026-06-14 — agent-B — Feedback del propietari: «centre floral gran» + «més intens». Afegit el
   centre floral protagonista amb reflex, més densitat a la franja (13 plantes), més pol·len i
   pètals que cauen al canvas, i un segon focus de llum. Build verificat.
+- 2026-06-14 — agent-B — Verificat amb captures reals (chrome-headless-shell). Corregit un bug:
+  el centre floral apareixia a dalt a l'esquerra i tallat perquè faltava `translate(260 250)` a
+  l'arranjament. Després, a petició («més luxós»), ampliat el ram (6 roses, espigues florides per
+  a alçada, més fulles/brots), cristalls daurats grans i visibles als costats, i reflex/halo més
+  marcats. Comprovat a escriptori i mòbil.

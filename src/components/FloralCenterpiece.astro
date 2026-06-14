@@ -13,33 +13,33 @@
   class="cp pointer-events-none absolute z-0 top-1/2 w-[88%] max-w-[660px] -translate-y-1/2 opacity-50 -right-[12%] sm:-right-[2%] sm:w-[60%] sm:opacity-95 lg:right-[2%] lg:w-[50%]"
   aria-hidden="true"
 >
-  <svg class="block h-auto w-full" viewBox="0 0 520 560" fill="none">
+  <svg class="block h-auto w-full" viewBox="0 0 520 600" fill="none">
     <defs>
       <filter id="cp-soft" x="-60%" y="-60%" width="220%" height="220%">
         <feGaussianBlur stdDeviation="5"></feGaussianBlur>
       </filter>
       <filter id="cp-blur" x="-30%" y="-30%" width="160%" height="160%">
-        <feGaussianBlur stdDeviation="3.2"></feGaussianBlur>
+        <feGaussianBlur stdDeviation="2.2"></feGaussianBlur>
       </filter>
 
       <radialGradient id="cp-halo-grad" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#c8a24b" stop-opacity="0.34"></stop>
-        <stop offset="45%" stop-color="#a52a35" stop-opacity="0.14"></stop>
+        <stop offset="0%" stop-color="#d8b35e" stop-opacity="0.42"></stop>
+        <stop offset="42%" stop-color="#a52a35" stop-opacity="0.18"></stop>
         <stop offset="100%" stop-color="#2b1d16" stop-opacity="0"></stop>
       </radialGradient>
 
       <linearGradient id="cp-crystal" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#e9cd86"></stop>
-        <stop offset="100%" stop-color="#9a7b30"></stop>
+        <stop offset="0%" stop-color="#f4e1a0"></stop>
+        <stop offset="100%" stop-color="#b8902f"></stop>
       </linearGradient>
 
       <!-- Màscara perquè el reflex s'esvaeixi cap avall -->
-      <linearGradient id="cp-refl-grad" x1="0" y1="345" x2="0" y2="540" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#fff" stop-opacity="0.5"></stop>
+      <linearGradient id="cp-refl-grad" x1="0" y1="345" x2="0" y2="560" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#fff" stop-opacity="0.72"></stop>
         <stop offset="100%" stop-color="#fff" stop-opacity="0"></stop>
       </linearGradient>
       <mask id="cp-refl-mask">
-        <rect x="0" y="330" width="520" height="230" fill="url(#cp-refl-grad)"></rect>
+        <rect x="0" y="330" width="520" height="270" fill="url(#cp-refl-grad)"></rect>
       </mask>
 
       <!-- Rosa estilitzada (capes de pètals) -->
@@ -69,10 +69,12 @@
         <path d="M2 -4 C 9 -18 15 -34 19 -48" stroke="#9a7b30" stroke-width="1.2" fill="none" opacity="0.6"></path>
       </g>
 
-      <!-- Cristall daurat -->
+      <!-- Cristall daurat facetat, amb cara fosca i aresta lluminosa -->
       <g id="cp-crystal">
-        <path d="M0 0 L7 -6 L4 -42 L-3 -48 L-7 -10 Z" fill="url(#cp-crystal)"></path>
-        <path d="M0 0 L-7 -10 L-3 -48 Z" fill="#c8a24b" opacity="0.45"></path>
+        <path d="M0 0 L8 -7 L5 -50 L-3 -56 L-8 -11 Z" fill="url(#cp-crystal)"></path>
+        <path d="M0 0 L-8 -11 L-3 -56 Z" fill="#7a5e22" opacity="0.85"></path>
+        <path d="M-3 -56 L5 -50 L1 -49 Z" fill="#f8ecc4"></path>
+        <path d="M2 -9 L4 -46" stroke="#f8ecc4" stroke-width="1.1" opacity="0.7"></path>
       </g>
 
       <!-- Brot -->
@@ -81,10 +83,37 @@
         <path d="M0 2 C -2 -2 -2 -8 0 -12" stroke="#6e5722" stroke-width="2" fill="none"></path>
       </g>
 
+      <!-- Espiga florida vermella (dóna alçada al ram) -->
+      <g id="cp-spike">
+        <path d="M0 0 C -2 -22 -1 -46 0 -68" stroke="#6e5722" stroke-width="2" fill="none"></path>
+        <g fill="#a52a35">
+          <circle cx="0" cy="-66" r="2.6"></circle>
+          <circle cx="-3" cy="-56" r="3"></circle>
+          <circle cx="3" cy="-46" r="3.4"></circle>
+          <circle cx="-3" cy="-36" r="3.8"></circle>
+          <circle cx="3" cy="-26" r="4"></circle>
+          <circle cx="-2" cy="-16" r="4.2"></circle>
+        </g>
+      </g>
+      <!-- Espiga florida crema -->
+      <g id="cp-spike-c">
+        <path d="M0 0 C -2 -20 -1 -42 0 -62" stroke="#6e5722" stroke-width="2" fill="none"></path>
+        <g fill="#f4ece0">
+          <circle cx="0" cy="-60" r="2.4"></circle>
+          <circle cx="-3" cy="-50" r="2.8"></circle>
+          <circle cx="3" cy="-40" r="3.2"></circle>
+          <circle cx="-3" cy="-30" r="3.4"></circle>
+          <circle cx="3" cy="-20" r="3.6"></circle>
+        </g>
+      </g>
+
       <!-- ARRANJAMENT complet (es reutilitza per al reflex).
            Centrat al viewBox amb translate(260 250): tot el contingut s'autora al
            voltant de l'origen local (0,0) amb coordenades ± i aquí es col·loca. -->
       <g id="cp-arrangement" transform="translate(260 250)">
+        <!-- Ombra de terra sota el ram (ancora la "illa") -->
+        <ellipse cx="0" cy="92" rx="108" ry="20" fill="#160f08" opacity="0.6" filter="url(#cp-soft)"></ellipse>
+
         <!-- Base fosca (molsa / terra) -->
         <g>
           <ellipse cx="-72" cy="74" rx="58" ry="26" fill="#3a2818"></ellipse>
@@ -97,22 +126,23 @@
           <circle cx="70" cy="80" r="2.4" fill="#9a7b30" opacity="0.7"></circle>
         </g>
 
-        <!-- Cristalls que emergeixen de la base -->
-        <use href="#cp-crystal" transform="translate(-96 60) rotate(-16) scale(1.05)"></use>
-        <use href="#cp-crystal" transform="translate(96 58) rotate(15) scale(0.9)"></use>
-        <use href="#cp-crystal" transform="translate(-20 78) rotate(-3) scale(0.7)"></use>
+        <!-- Fulles que irradien (algunes altes) -->
+        <use href="#cp-leaf" transform="translate(-98 26) rotate(-42) scale(1.55)"></use>
+        <use href="#cp-leaf" transform="translate(100 18) rotate(40) scale(-1.55,1.55)"></use>
+        <use href="#cp-leaf" transform="translate(-60 54) rotate(-16) scale(1.15)"></use>
+        <use href="#cp-leaf" transform="translate(66 50) rotate(18) scale(-1.15,1.15)"></use>
+        <use href="#cp-leaf" transform="translate(8 52) rotate(2) scale(1.25)"></use>
 
-        <!-- Fulles que irradien -->
-        <use href="#cp-leaf" transform="translate(-92 30) rotate(-36) scale(1.35)"></use>
-        <use href="#cp-leaf" transform="translate(96 22) rotate(34) scale(-1.35,1.35)"></use>
-        <use href="#cp-leaf" transform="translate(-58 56) rotate(-14) scale(1.1)"></use>
-        <use href="#cp-leaf" transform="translate(64 52) rotate(16) scale(-1.1,1.1)"></use>
-        <use href="#cp-leaf" transform="translate(6 50) rotate(2) scale(1.2)"></use>
+        <!-- Espigues florides: donen alçada i frondositat al ram -->
+        <use href="#cp-spike" transform="translate(-30 -16) rotate(-7) scale(1.05)"></use>
+        <use href="#cp-spike" transform="translate(30 -12) rotate(7) scale(1.05)"></use>
+        <use href="#cp-spike-c" transform="translate(2 -26) scale(1.05)"></use>
 
         <!-- Brots / farciment -->
-        <use href="#cp-bud" transform="translate(-38 -42) rotate(-18) scale(1.2)"></use>
-        <use href="#cp-bud" transform="translate(44 -38) rotate(20) scale(1.2)"></use>
-        <use href="#cp-bud" transform="translate(92 -2) rotate(40) scale(1)"></use>
+        <use href="#cp-bud" transform="translate(-46 -40) rotate(-18) scale(1.2)"></use>
+        <use href="#cp-bud" transform="translate(50 -36) rotate(20) scale(1.2)"></use>
+        <use href="#cp-bud" transform="translate(96 -2) rotate(40) scale(1)"></use>
+        <use href="#cp-bud" transform="translate(-94 -4) rotate(-44) scale(1)"></use>
 
         <!-- Flors crema -->
         <use href="#cp-bloomC" transform="translate(-84 -8) scale(1.3)"></use>
@@ -120,17 +150,27 @@
         <use href="#cp-bloomC" transform="translate(26 42) scale(1.1)"></use>
 
         <!-- Roses (focus) -->
-        <use href="#cp-rose" transform="translate(-52 22) scale(1.6)"></use>
-        <use href="#cp-rose" transform="translate(50 14) scale(1.7)"></use>
-        <use href="#cp-rose" transform="translate(2 -6) scale(2)"></use>
-        <use href="#cp-rose" transform="translate(-12 -46) scale(1.15)"></use>
+        <use href="#cp-rose" transform="translate(-48 18) scale(1.7)"></use>
+        <use href="#cp-rose" transform="translate(48 12) scale(1.8)"></use>
+        <use href="#cp-rose" transform="translate(2 -6) scale(2.2)"></use>
+        <use href="#cp-rose" transform="translate(-26 -34) scale(1.3)"></use>
+        <use href="#cp-rose" transform="translate(28 -32) scale(1.35)"></use>
+        <use href="#cp-rose" transform="translate(6 32) scale(1.5)"></use>
 
         <!-- Petites flors daurades de farciment -->
         <g fill="#c8a24b">
           <circle cx="-70" cy="-22" r="3"></circle>
-          <circle cx="68" cy="2" r="3"></circle>
-          <circle cx="22" cy="-40" r="2.6"></circle>
+          <circle cx="70" cy="2" r="3"></circle>
+          <circle cx="20" cy="-44" r="2.6"></circle>
+          <circle cx="-16" cy="6" r="2.4"></circle>
+          <circle cx="40" cy="-8" r="2.4"></circle>
         </g>
+
+        <!-- Cristalls daurats ben visibles, emergint cap enfora als costats (ref. 1) -->
+        <use href="#cp-crystal" transform="translate(-80 82) rotate(-32) scale(1.85)"></use>
+        <use href="#cp-crystal" transform="translate(82 82) rotate(30) scale(1.7)"></use>
+        <use href="#cp-crystal" transform="translate(-26 92) rotate(-10) scale(1.2)"></use>
+        <use href="#cp-crystal" transform="translate(34 92) rotate(10) scale(1.1)"></use>
       </g>
     </defs>
 
@@ -138,12 +178,12 @@
     <ellipse class="cp-halo" cx="260" cy="236" rx="232" ry="200" fill="url(#cp-halo-grad)"></ellipse>
 
     <!-- Reflex inferior (illa flotant) -->
-    <g mask="url(#cp-refl-mask)" opacity="0.4" filter="url(#cp-blur)">
+    <g mask="url(#cp-refl-mask)" opacity="0.55" filter="url(#cp-blur)">
       <use href="#cp-arrangement" transform="translate(0 690) scale(1 -1)"></use>
     </g>
 
     <!-- Línia d'horitzó lluminosa -->
-    <ellipse cx="260" cy="346" rx="150" ry="9" fill="#c8a24b" opacity="0.18" filter="url(#cp-soft)"></ellipse>
+    <ellipse cx="260" cy="346" rx="172" ry="11" fill="#c8a24b" opacity="0.3" filter="url(#cp-soft)"></ellipse>
 
     <!-- Arranjament que sura -->
     <g class="cp-float">
