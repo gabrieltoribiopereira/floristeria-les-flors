@@ -65,3 +65,15 @@ Extreta de la decoració real de la botiga. **No s'hi afegeixen tons rosa pastel
 - **Decisió:** sense JS, la pàgina segueix sent usable: el logo es veu, el catàleg de serveis es
   mostra obert i no hi ha overlay que bloquegi. El JS només *afegeix* l'animació i el desplegament.
 - Relacionada amb: [[animacio-petals]], [[cataleg-serveis]].
+
+## D8 · Millora progressiva del catàleg sense "flash"
+
+- **Decisió:** un script inline al `<head>` afegeix la classe `.js` a `<html>` abans del primer
+  pintat. El catàleg de serveis arrenca **col·lapsat** quan hi ha JS
+  (`.js [data-services-panel]:not(.is-open)`) i **obert** quan no n'hi ha. Així s'elimina el
+  "flash" del catàleg obrint-se i tancant-se, sobretot amb `prefers-reduced-motion` (cas en què
+  no hi ha overlay d'intro que ho tapi). El desplegament passa a fer-se per classe `.is-open`.
+- **Accessibilitat:** l'overlay d'intro ja no porta `aria-hidden`; el porta el `<canvas>` (que és
+  decoratiu), de manera que el botó «saltar intro» queda operable per a tecnologia d'assistència.
+- **SEO:** `robots.txt` i `sitemap.xml` es generen com a endpoints d'Astro a partir del `site`.
+- Relacionada amb: [[cataleg-serveis]], [[animacio-petals]], [[seo-local]], [[poliment-qa]].

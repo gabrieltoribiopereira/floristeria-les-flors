@@ -106,6 +106,18 @@ body {
 }
 
 /* ============================================================================
+   MILLORA PROGRESSIVA — estat inicial del catàleg de serveis
+   Sense JS, el catàleg es mostra OBERT (la pàgina és usable igualment). Quan hi ha
+   JS, la classe `.js` s'afegeix a <html> ABANS del primer pintat (script inline al
+   <head>), i el catàleg arrenca col·lapsat sense cap "flash" —important sobretot amb
+   prefers-reduced-motion, on no hi ha overlay d'intro que el tapi. El botó «Serveis»
+   l'obre afegint la classe `.is-open` (vegeu src/scripts/services.ts · DECISIONS D8).
+   ========================================================================== */
+.js [data-services-panel]:not(.is-open) {
+  display: none;
+}
+
+/* ============================================================================
    ACCESSIBILITAT — preferència de moviment reduït
    Si l'usuari demana menys moviment, neutralitzem animacions i transicions.
    ========================================================================== */

@@ -13,9 +13,11 @@ import { tt } from '../data/i18n';
   hidden
   class="fixed inset-0 z-[100] flex items-stretch justify-stretch warm-backdrop"
   style="transition: opacity 0.6s ease;"
-  aria-hidden="true"
 >
-  <canvas id="intro-canvas" class="block h-full w-full"></canvas>
+  <!-- El canvas és purament decoratiu i s'amaga de la tecnologia d'assistència.
+       (No posem aria-hidden a l'overlay sencer perquè conté el botó «saltar intro»,
+       que ha de continuar sent operable.) -->
+  <canvas id="intro-canvas" class="block h-full w-full" aria-hidden="true"></canvas>
 
   <!-- Botó discret per saltar la intro -->
   <button

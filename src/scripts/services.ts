@@ -13,15 +13,16 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const scrollBehavior: ScrollBehavior = reduce ? 'auto' : 'smooth';
 
 if (panel) {
-  // Estat inicial: col·lapsat (només quan hi ha JS).
-  panel.hidden = true;
+  // Estat inicial: col·lapsat. La classe `.js` al <html> (afegida abans del primer
+  // pintat, vegeu Layout.astro) ja l'amaga via CSS, així evitem el "flash" del catàleg
+  // obrint-se i tancant-se. Obrir/tancar = afegir/treure la classe `.is-open`.
   let open = false;
 
   const setExpanded = (v: boolean) =>
     triggers.forEach((t) => t.setAttribute('aria-expanded', String(v)));
 
   const openServices = () => {
-    panel.hidden = false;
+    panel.classList.add('is-open');
     open = true;
     setExpanded(true);
     // re-dispara l'animació d'entrada de les targetes
@@ -32,7 +33,7 @@ if (panel) {
   };
 
   const closeServices = () => {
-    panel.hidden = true;
+    panel.classList.remove('is-open');
     open = false;
     setExpanded(false);
     section?.scrollIntoView({ behavior: scrollBehavior, block: 'start' });

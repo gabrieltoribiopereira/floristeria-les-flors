@@ -68,9 +68,24 @@ const jsonLd = {
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
+    <!-- Guard anti-"flash": marca que hi ha JS abans del primer pintat (amb JS el
+         catàleg de serveis arrenca col·lapsat; sense JS, obert) i fixa l'idioma desat
+         perquè <html lang> sigui correcte d'entrada. Vegeu comunicacio/DECISIONS.md · D8. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var l = localStorage.getItem('lesflors-lang');
+          if (l === 'ca' || l === 'es') d.lang = l;
+        } catch (e) {}
+      })();
+    </script>
+
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
     <!-- Open Graph / xarxes socials -->
     <meta property="og:type" content="website" />
