@@ -15,12 +15,10 @@ export interface HeroSlide {
   id: string;
   /** Ruta a la foto real dins public/ (deixa-ho buit per usar el placeholder). */
   image?: string;
-  /** Text alternatiu de la imatge (accessibilitat). */
-  alt: string;
 }
 
 export const heroSlides: HeroSlide[] = [
-  { id: 'hero-1', image: '', alt: 'Ram de flors de temporada' },
-  { id: 'hero-2', image: '', alt: 'Centre floral sobre taula de fusta' },
-  { id: 'hero-3', image: '', alt: 'Detall de pètals vermells i flor crema' },
+  { id: 'hero-1', image: '' },
+  { id: 'hero-2', image: '' },
+  { id: 'hero-3', image: '' },
 ];

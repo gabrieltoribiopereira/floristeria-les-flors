@@ -59,5 +59,3 @@ export const site = {
     whatsapp: 'https://wa.me/34679430893',
   },
 } as const;
-
-export type Site = typeof site;
