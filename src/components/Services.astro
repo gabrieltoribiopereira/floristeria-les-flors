@@ -9,6 +9,7 @@
  */
 import { tt } from '../data/i18n';
 import { services } from '../data/services';
+import { withBase } from '../lib/withBase';
 
 // Mapa d'icones (línia, daurades). La clau coincideix amb service.icon.
 const icons: Record<string, string> = {
@@ -49,7 +50,7 @@ const placeholderLabel = 'Foto del servei · substituir';
               <div class="relative aspect-[4/3] overflow-hidden">
                 {s.image ? (
                   <img
-                    src={s.image}
+                    src={withBase(s.image)}
                     alt={tt(`services.${s.id}.name`)}
                     loading="lazy"
                     decoding="async"

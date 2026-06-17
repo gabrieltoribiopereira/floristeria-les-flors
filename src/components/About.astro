@@ -3,6 +3,7 @@
  * Secció «Sobre nosaltres»: text càlid + imatge placeholder + distintius.
  */
 import { tt } from '../data/i18n';
+import { withBase } from '../lib/withBase';
 
 const badges = ['about.badge1', 'about.badge2', 'about.badge3'];
 
@@ -19,7 +20,7 @@ const placeholderLabel = "Foto de la botiga o de l'equip · substituir";
       {
         aboutImage ? (
           <img
-            src={aboutImage}
+            src={withBase(aboutImage)}
             alt={aboutAlt}
             width="628"
             height="520"

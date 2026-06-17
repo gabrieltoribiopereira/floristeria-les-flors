@@ -6,6 +6,7 @@
  */
 import { tt } from '../data/i18n';
 import { heroSlides } from '../data/hero';
+import { withBase } from '../lib/withBase';
 import FloralDecor from './FloralDecor.astro';
 import FloralCenterpiece from './FloralCenterpiece.astro';
 
@@ -20,7 +21,7 @@ const placeholderLabel = 'Substituir per foto real · 1920×1080';
         <div
           data-slide
           class:list={['hero-slide', i === 0 && 'is-active']}
-          style={slide.image ? `background-image:url('${slide.image}')` : undefined}
+          style={slide.image ? `background-image:url('${withBase(slide.image)}')` : undefined}
         >
           {/* Si no hi ha foto real, mostra el placeholder marcat */}
           {!slide.image && <div class="img-placeholder absolute inset-0" data-label={placeholderLabel} />}

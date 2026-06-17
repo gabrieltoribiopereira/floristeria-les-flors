@@ -18,7 +18,7 @@ export interface HeroSlide {
 }
 
 export const heroSlides: HeroSlide[] = [
-  { id: 'hero-1', image: '' },
+  { id: 'hero-1', image: '/images/botiga.webp' },
   { id: 'hero-2', image: '' },
   { id: 'hero-3', image: '' },
 ];
