@@ -78,6 +78,7 @@ export const i18n: Record<Lang, Record<string, string>> = {
 
     // — Footer —
     'footer.contact': 'Contacte',
+    'footer.orders': 'Comandes per telèfon o WhatsApp',
     'footer.visit': 'Vine a veure’ns',
     'footer.hours': 'Horari',
     'footer.follow': 'Segueix-nos',
@@ -148,6 +149,7 @@ export const i18n: Record<Lang, Record<string, string>> = {
 
     // — Footer —
     'footer.contact': 'Contacto',
+    'footer.orders': 'Pedidos por teléfono o WhatsApp',
     'footer.visit': 'Ven a vernos',
     'footer.hours': 'Horario',
     'footer.follow': 'Síguenos',

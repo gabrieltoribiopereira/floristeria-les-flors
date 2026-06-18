@@ -19,8 +19,8 @@ export const site = {
   name: 'Floristeria Les Flors',
 
   address: {
-    street: 'Carrer de Corró, 1',
-    postalCode: '08401',
+    street: 'Carrer Thomas A. Edison, 1',
+    postalCode: '08401', // ← confirmar el codi postal real del carrer Edison
     city: 'Granollers',
     region: 'Barcelona', // comarca: Vallès Oriental (Catalunya)
     country: 'ES',
